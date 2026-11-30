@@ -1,82 +1,24 @@
-# Student Management System (RDBMS Mini Project)
+# RDBMS Student Management System — Frontend
 
-## Overview
-A beginner-friendly relational database project built with MySQL. It stores student,
-department, course, and course-enrollment information and demonstrates how related
-tables work together.
+A responsive, browser-based frontend demo for a Student Management System.
 
-## Features
-- Store student details and department information
-- Maintain course details and credit values
-- Record student course enrollment, semester, and marks
-- Use primary keys and foreign keys to connect tables
-- Prevent duplicate student emails and duplicate course enrollment per semester
-- Demonstrate JOIN, LEFT JOIN, GROUP BY, AVG, COUNT, UPDATE, and DELETE queries
+## Files
+- `index.html` — landing page
+- `login.html` — demo login
+- `register.html` — demo account registration
+- `dashboard.html` — overview and recent student records
+- `students.html` — searchable student list and delete action
+- `add-student.html` — add student form
+- `style.css` — shared responsive styling
+- `script.js` — frontend logic and localStorage data handling
 
-## Database tables
-1. `departments` — department master data
-2. `students` — student information
-3. `courses` — course information
-4. `enrollments` — links students and courses, with semester and marks
+## Run
+1. Download or extract the folder.
+2. Open `index.html` in a browser. For best results, use VS Code with the Live Server extension.
+3. Select **Create Account**, register a demo account, and log in.
 
-## Relationship overview
-- One department can have many students.
-- One department can offer many courses.
-- One student can have many enrollments.
-- One course can appear in many enrollments.
-- `enrollments` resolves the many-to-many relationship between students and courses.
+## Important
+This is frontend-only. Account and student data are stored in the browser's `localStorage`. It does not connect to MySQL or any backend server, so it is suitable as a UI prototype, not as a secure production system. To connect it to your RDBMS project, a backend API and database integration are still required.
 
-## ER diagram (Mermaid)
-Paste this into a Mermaid-compatible Markdown viewer:
-
-```mermaid
-erDiagram
-    DEPARTMENTS ||--o{ STUDENTS : has
-    DEPARTMENTS ||--o{ COURSES : offers
-    STUDENTS ||--o{ ENROLLMENTS : registers
-    COURSES ||--o{ ENROLLMENTS : includes
-    DEPARTMENTS {
-        int department_id PK
-        varchar department_name
-    }
-    STUDENTS {
-        int student_id PK
-        varchar full_name
-        varchar email
-        int department_id FK
-    }
-    COURSES {
-        int course_id PK
-        varchar course_code
-        varchar course_name
-        int department_id FK
-    }
-    ENROLLMENTS {
-        int enrollment_id PK
-        int student_id FK
-        int course_id FK
-        int semester
-        decimal marks
-    }
-```
-
-## Requirements
-- MySQL 8.0 or later
-- MySQL Workbench or another MySQL client
-
-## How to run
-1. Open MySQL Workbench.
-2. Open `student_management.sql`.
-3. Execute the script.
-4. Run the sample SELECT queries at the bottom to view results.
-
-## Concepts demonstrated
-- DDL: `CREATE DATABASE`, `CREATE TABLE`
-- DML: `INSERT`, `UPDATE`, `DELETE`
-- Constraints: `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `CHECK`, `NOT NULL`
-- Queries: `SELECT`, `JOIN`, `LEFT JOIN`, `GROUP BY`, `AVG`, `COUNT`, `ORDER BY`
-
-## Notes
-The records in this project are fictional sample data. Replace them with your own
-test data if needed. Review and understand the SQL before presenting or submitting it.
-Add your own explanation, screenshots of queries you run, and any changes you make.
+## Upload to GitHub
+Create a repository, upload the contents of this folder (including all HTML, CSS, JS and README files), and commit the changes.
